@@ -75,7 +75,11 @@ export function ApprovalActions({ userId, year, month, hasOpen, hasApproved, has
         {/* 承認取消: APPROVED → OPEN */}
         <button
           disabled={!hasApproved || isPending}
-          onClick={() => run(() => actionRejectMonth(userId, year, month))}
+          onClick={() => {
+            // 誤操作防止の確認ダイアログ
+            if (!window.confirm(`この社員の ${year}年${month}月 の承認を取り消します（承認済 → 未承認）。よろしいですか？`)) return
+            run(() => actionRejectMonth(userId, year, month))
+          }}
           className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500 hover:bg-amber-600 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           承認取消

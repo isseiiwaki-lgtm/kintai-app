@@ -426,7 +426,14 @@ export function RequestsTable({
                 >
                   承認
                 </button>
-                <form action={actionRejectRequest.bind(null, r.id)}>
+                <form
+                  action={actionRejectRequest.bind(null, r.id)}
+                  onSubmit={(e) => {
+                    // 誤操作防止の確認ダイアログ
+                    const who = r.user.name ?? r.user.email
+                    if (!window.confirm(`${who} の申請（${typeLabel(r.type, r.detail)}・${formatDate(r.targetDate)}）を却下しますか？`)) e.preventDefault()
+                  }}
+                >
                   <button type="submit" className="px-2.5 py-1 rounded text-xs font-medium bg-red-500 hover:bg-red-600 text-white transition-colors whitespace-nowrap">
                     却下
                   </button>
