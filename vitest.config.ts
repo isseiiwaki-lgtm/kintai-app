@@ -9,4 +9,8 @@ export default defineConfig({
       "@": path.resolve(__dirname, "."),
     },
   },
+  test: {
+    // エージェント作業用の worktree（.claude/worktrees）にある古いテストを拾わない
+    exclude: ["**/node_modules/**", "**/.claude/**"],
+  },
 })
