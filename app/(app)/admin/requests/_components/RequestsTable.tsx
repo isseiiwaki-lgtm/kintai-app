@@ -216,6 +216,8 @@ function DetailFields({ type, detail, isPartTimer = false }: { type: string; det
           <select name="absenceType" defaultValue={detail.absenceType ?? "late"} className={inputClass}>
             <option value="late">遅刻</option>
             <option value="early">早退</option>
+            {/* 欠勤の申請を直すときだけ出す（無いと保存時に「遅刻」へ変わる）。遅刻・早退から欠勤への変更は、勤怠記録の欠勤の印に反映されないので出さない */}
+            {detail.absenceType === "absent" && <option value="absent">欠勤（全日）</option>}
           </select>
         </div>
         <div>
